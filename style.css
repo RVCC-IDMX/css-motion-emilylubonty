@@ -30,15 +30,35 @@
 
 /* Color Properties */
 :root {
-  --color-background: #29231c;
-  --color-background-alt: #40372E;
-  --color-border: #584e45;
-  --color-text: #ffffff;
-  --color-primary: #ddd7d0;
-  --color-secondary: #85664b;
-  --color-accent: #574439;
-  --color-shadow: #a07b62;  
-  --color-hover: #523c2f;
+  --color-background: hsl(24, 24%, 14%);
+  --color-background-alt: hsl(24, 18%, 21%);
+  --color-border: hsl(24, 12%, 31%);
+  /* Default: softened off-white for balanced contrast (reduces eye strain) */
+  --color-text: hsl(30, 20%, 95%);
+
+  --color-primary: hsl(30, 14%, 84%);
+  --color-secondary: hsl(27, 29%, 41%);
+  --color-accent: hsl(24, 16%, 28%);
+  --color-shadow: hsl(24, 26%, 57%);
+  --color-hover: hsl(20, 28%, 25%);
+}
+
+/* For users who prefer MORE contrast (pure white on dark) */
+@media (prefers-contrast: more) {
+  :root {
+    --color-text: hsl(0, 0%, 100%);
+    --color-background: hsl(0, 0%, 0%);
+    --color-background-alt: hsl(24, 20%, 12%);
+  }
+}
+
+/* For users who prefer LESS contrast (softer palette) */
+@media (prefers-contrast: less) {
+  :root {
+    --color-text: hsl(30, 15%, 85%);
+    --color-background: hsl(24, 20%, 22%);
+    --color-background-alt: hsl(24, 16%, 28%);
+  }
 }
 
 /* Typography */
@@ -56,11 +76,12 @@
 
 :root {
   --font-body: 'FrederickatheGreat', cursive;
+  --font-body: sans-serif;
   --font-header: 'Limelight', cursive;
 
   /* Modular scale with fluid sizing (perfect fourth: 1.333) */
   --type-ratio: 1.333;
- 
+
   --fs--2: clamp(0.56rem, 0.51rem + 0.24vw, 0.70rem);
   --fs--1: clamp(0.75rem, 0.68rem + 0.32vw, 0.94rem);
   --fs-0: clamp(1rem, 0.91rem + 0.43vw, 1.25rem);
@@ -155,7 +176,7 @@ main {
   border-color: var(--color-accent);
   border: 5px solid var(--color-primary);
   background-color: var(--color-background-alt);
-  box-shadow:  var(--color-shadow) 3px 3px 10px;
+  box-shadow: var(--color-shadow) 3px 3px 10px;
   /* You'll add: background, padding, border, border-radius, shadow */
 }
 
@@ -192,7 +213,7 @@ main {
   background-color: var(--color-accent);
   cursor: pointer;
   padding: var(--space-md) var(--space-lg);
-  
+
 }
 
 .interactive-element:hover {
@@ -280,7 +301,7 @@ main {
 
 .timing-label {
   font-size: var(--fs--1);
-  color: var(--color-text); 
+  color: var(--color-text);
   font-family: var(--font-body);
 }
 
@@ -368,13 +389,13 @@ main {
   /* You'll add: any back-specific styling */
 }
 
-.card-container:hover .card-inner, 
+.card-container:hover .card-inner,
 .card-container:focus-within .card-inner {
   transform: rotateY(180deg);
   transition: transform 600ms ease-in-out;
 }
 
-.card-container:focus .card-inner, 
+.card-container:focus .card-inner,
 .card-container:focus-within .card-inner {
   transform: rotateY(180deg);
   transition: transform 600ms ease-in-out;
@@ -414,6 +435,7 @@ main {
   line-height: 2;
   color: var(--color-text);
   text-align: center;
+  text-align: left;
   padding: 5px;
   /* You'll add: font-size, line-height, color */
 }
@@ -497,9 +519,10 @@ footer a {
    ============================================ */
 
 @media (prefers-reduced-motion: reduce) {
- *, 
- *::before,
- *::after {
+
+  *,
+  *::before,
+  *::after {
     transition: none !important
   }
 }
